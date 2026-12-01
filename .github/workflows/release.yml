@@ -65,7 +65,7 @@ jobs:
           python -m pip install -r tools/requirements-build-models.txt
           python tools/fetch_models.py --with-shruti --no-engine
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: models
           path: models
@@ -103,7 +103,7 @@ jobs:
           python tools/make_manifest.py pack dist/Sabhalekh-ModelPack-Accuracy Accuracy whisper-large-v3-int8:models/asr/whisper-large-v3-int8
           python -c "import shutil; shutil.make_archive('dist/Sabhalekh-ModelPack-Accuracy', 'zip', 'dist', 'Sabhalekh-ModelPack-Accuracy')"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: model-pack
           path: dist/Sabhalekh-ModelPack-Accuracy.zip
@@ -262,7 +262,7 @@ jobs:
           esac
           ls -l dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: installer-${{ matrix.name }}
           path: dist/*
