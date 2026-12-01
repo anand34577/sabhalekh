@@ -169,7 +169,7 @@ jobs:
         with:
           workspaces: app/src-tauri
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: models
           path: models
@@ -281,13 +281,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: installer-*
           path: dist
           merge-multiple: true
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: needs.model-pack.result == 'success'
         with:
           name: model-pack
